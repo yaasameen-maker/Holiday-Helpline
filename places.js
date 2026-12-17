@@ -1,30 +1,24 @@
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
 
 const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' };
-const LABELS = { food_pantry: 'Food pantry', soup_kitchen: 'Soup kitchen', farmers_market: 'Farmers market', snap_center: 'SNAP center' };
+export const LABELS = { food_pantry: 'Food pantry', soup_kitchen: 'Soup kitchen', farmers_market: 'Farmers market', snap_center: 'SNAP center' };
+const COLS = 'name,category,address,borough,zip,hours_text,phone,website';
 
-function el(tag, text, cls) {
-  const n = document.createElement(tag);
-  if (text !== undefined) n.textContent = text;
-  if (cls) n.className = cls;
-  return n;
-}
-
-export async function loadPlaces(borough) {
-  const q = new URLSearchParams({ select: 'name,category,address,zip,hours_text,phone', borough: `eq.${borough}`, order: 'name', limit: '60' });
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/food_places?${q}`, { headers });
+async function query(params) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/food_places?${new URLSearchParams(params)}`, { headers });
   if (!res.ok) throw new Error(`Could not load places (${res.status})`);
   return res.json();
 }
 
-export function renderPlaces(target, rows) {
-  target.replaceChildren(...rows.map((p) => {
-    const li = el('li');
-    li.append(el('strong', p.name), ` (${LABELS[p.category] ?? p.category}) `, `${p.address}, ${p.zip}. `,
-      p.hours_text || 'Hours not listed. Call ahead.', p.phone ? ` Phone: ${p.phone}` : '');
-    return li;
-  }));
-  if (rows.length === 0) target.append(el('li', 'No places listed yet for this borough.'));
+export const loadPlaces = (borough) => query({ select: COLS, borough: `eq.${borough}`, order: 'name', limit: '500' });
+
+// A 5-digit term searches by ZIP; anything else searches names.
+export function searchPlaces(term) {
+  const t = term.trim();
+  if (/^\d{5}$/.test(t)) return query({ select: COLS, zip: `eq.${t}`, order: 'name', limit: '500' });
+  const safe = t.replace(/[^\p{L}\p{N} '&.-]/gu, '').slice(0, 60);
+  if (safe.length < 2) return Promise.resolve([]);
+  return query({ select: COLS, name: `ilike.*${safe}*`, order: 'name', limit: '500' });
 }
 
 // Submissions are held for review. The browser cannot read them back.

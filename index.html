@@ -3,100 +3,140 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Holiday Helpline: NYC housing help and giving</title>
+  <title>Holiday Helpline: find help tonight</title>
+  <meta name="description" content="Free food, homeless services and mental health support across all five NYC boroughs." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Always visible, no sign-in, nothing logged. -->
   <aside class="crisis" aria-label="Crisis support">
-    <strong>Need to talk to someone right now?</strong>
-    Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline).
-    Emergency: <a href="tel:911">911</a>.
-    Need a shelter bed tonight: <a href="tel:311">311</a>.
+    <p><strong>In crisis or thinking about suicide?</strong> Call or text <a href="tel:988">988</a>, any time, free. <strong>Danger right now: call <a href="tel:911">911</a>.</strong></p>
+    <p><strong>Need a shelter bed, or see someone outside in the cold: call <a href="tel:311">311</a>.</strong></p>
   </aside>
 
-  <header>
-    <h1>Holiday Helpline</h1>
-    <p>Find housing help in your ZIP code, see when it is dangerously cold, and give where it matters most.</p>
+  <header class="hero">
+    <div class="lights" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div>
+        <h1>Holiday Helpline: find help tonight</h1>
+        <p>Free food, homeless services and mental health support across all five boroughs, in one place. The other half of Holiday Helpline shows givers where every dollar goes.</p>
+        <div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="stats">
+        <p class="stat"><strong id="stat-shelter">&nbsp;</strong><span id="stat-shelter-note">Loading shelter numbers…</span></p>
+        <p class="stat"><strong>7,812,760</strong><span>pantry visits funded by the city in the quarter ending Sep 30, 2026</span></p>
+      </div>
+    </div>
   </header>
 
   <main>
-    <p><a href="hoodies.html">Support Holiday Helpline: Hoodies</a></p>
-    <section id="cold" class="card hidden" aria-live="polite"></section>
+    <div class="tabs" role="tablist" aria-label="What do you need?">
+      <button role="tab" id="tab-food" aria-controls="panel-food" aria-selected="true">Food</button>
+      <button role="tab" id="tab-stay" aria-controls="panel-stay" aria-selected="false" tabindex="-1">A place to stay</button>
+      <button role="tab" id="tab-talk" aria-controls="panel-talk" aria-selected="false" tabindex="-1">Talk to someone</button>
+      <button role="tab" id="tab-crisis" aria-controls="panel-crisis" aria-selected="false" tabindex="-1">Crisis help</button>
+      <button role="tab" id="tab-give" aria-controls="panel-give" aria-selected="false" tabindex="-1">I want to give</button>
+      <a class="pill" href="https://claude.ai/artifact/BNXdLrFHHAMLQi9R2crkw7" rel="noopener">Split a gift &rarr;</a>
+    </div>
 
-    <section class="card">
-      <h2>Check a ZIP code</h2>
-      <form id="zip-form">
-        <label for="zip">NYC ZIP code</label>
-        <input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 11213" autocomplete="postal-code" />
-        <button type="submit">Check</button>
-      </form>
-      <p id="zip-error" class="error hidden" role="alert"></p>
-      <div id="result" class="hidden" aria-live="polite"></div>
+    <section id="panel-food" role="tabpanel" aria-labelledby="tab-food" class="panel">
+      <div class="card">
+        <h2>Find free food near you</h2>
+        <fieldset class="boroughs">
+          <legend>Which borough are you in?</legend>
+          <div id="borough-buttons"></div>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="open-now" disabled /> Only show places open now or opening within 2 hours <em>(coming soon: hours aren't structured yet)</em></label>
+      </div>
+      <details class="search">
+        <summary>Search by ZIP code or name instead</summary>
+        <form id="search-form" role="search">
+          <label for="q">ZIP code or name</label>
+          <input id="q" name="q" autocomplete="off" maxlength="60" />
+          <button type="submit">Search</button>
+        </form>
+      </details>
+      <p id="count" class="muted" role="status"></p>
+      <ul id="places" class="grid"></ul>
+      <p><button id="more" class="ghost" hidden>Show more</button></p>
+
+      <div class="card">
+        <h2>Know a place that's missing?</h2>
+        <p>Add a pantry, soup kitchen, market or SNAP center. We review every entry before it is shown. Public places only.</p>
+        <form id="place-form">
+          <label for="p-name">Name</label><input id="p-name" name="name" required maxlength="200" />
+          <label for="p-cat">Type</label>
+          <select id="p-cat" name="category" required>
+            <option value="food_pantry">Food pantry</option><option value="soup_kitchen">Soup kitchen</option>
+            <option value="farmers_market">Farmers market</option><option value="snap_center">SNAP center</option>
+          </select>
+          <label for="p-addr">Street address</label><input id="p-addr" name="address" required maxlength="300" />
+          <label for="p-b">Borough</label><select id="p-b" name="borough" required></select>
+          <label for="p-zip">ZIP</label><input id="p-zip" name="zip" required inputmode="numeric" pattern="\d{5}" maxlength="5" />
+          <label for="p-hours">Hours (as you know them)</label><input id="p-hours" name="hours_text" maxlength="500" />
+          <label for="p-phone">Phone (optional)</label><input id="p-phone" name="phone" maxlength="30" />
+          <label for="p-web">Website (optional, https://)</label><input id="p-web" name="website" inputmode="url" />
+          <label for="p-notes">Notes (optional)</label><input id="p-notes" name="notes" maxlength="500" />
+          <div class="trap" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off" /></div>
+          <label class="check"><input type="checkbox" name="confirmed_public" required /> This is a public place or organization, not a private home.</label>
+          <button type="submit">Send for review</button>
+        </form>
+        <p id="place-status" role="status"></p>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Citywide right now</h2>
-      <p id="shelter">Loading shelter numbers...</p>
+    <section id="panel-stay" role="tabpanel" aria-labelledby="tab-stay" class="panel" hidden>
+      <div class="card">
+        <h2>A place to stay tonight</h2>
+        <p><strong>Call <a href="tel:311">311</a></strong> any time for a shelter bed, or if you see someone outside in the cold. If you are in danger right now, call <a href="tel:911">911</a>.</p>
+        <p class="muted">A searchable list of drop-in centers is coming. Until then, 311 is the fastest way to a bed.</p>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Get help</h2>
-      <ul>
-        <li><strong>Shelter or street outreach:</strong> call <a href="tel:311">311</a>.</li>
-        <li><strong>Facing eviction:</strong> call <a href="tel:311">311</a> and ask about Right to Counsel, which can connect tenants with a free lawyer in housing court.</li>
-      </ul>
+    <section id="panel-talk" role="tabpanel" aria-labelledby="tab-talk" class="panel" hidden>
+      <div class="card">
+        <h2>Talk to someone</h2>
+        <p><strong>Call or text <a href="tel:988">988</a></strong>. Free, 24/7, for you or someone you're worried about.</p>
+        <p><a href="https://www.naminycmetro.org" rel="noopener">NAMI-NYC</a> offers free peer support and education for people with mental illness and their families.</p>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Food near you</h2>
-      <label for="borough-pick">Borough</label>
-      <select id="borough-pick"><option value="" selected disabled>Choose</option><option>Bronx</option><option>Brooklyn</option><option>Manhattan</option><option>Queens</option><option>Staten Island</option></select>
-      <ul id="places-list"></ul>
+    <section id="panel-crisis" role="tabpanel" aria-labelledby="tab-crisis" class="panel" hidden>
+      <div class="card">
+        <h2>Crisis help</h2>
+        <p><strong>Call or text <a href="tel:988">988</a></strong>. Free, 24/7, for you or someone you're worried about.</p>
+        <p>If someone is in danger right now, call <strong><a href="tel:911">911</a></strong>.</p>
+        <p>Need a shelter bed, or see someone outside in the cold: call <strong><a href="tel:311">311</a></strong>.</p>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Add a food place</h2>
-      <p>Know a pantry, soup kitchen, market or SNAP center? Add it. We review every entry before it is shown. Public places only.</p>
-      <form id="place-form">
-        <label for="p-name">Name</label><input id="p-name" name="name" required maxlength="200" />
-        <label for="p-cat">Type</label>
-        <select id="p-cat" name="category" required>
-          <option value="food_pantry">Food pantry</option><option value="soup_kitchen">Soup kitchen</option>
-          <option value="farmers_market">Farmers market</option><option value="snap_center">SNAP center</option>
-        </select>
-        <label for="p-addr">Street address</label><input id="p-addr" name="address" required maxlength="300" />
-        <label for="p-b">Borough</label><select id="p-b" name="borough" required><option>Bronx</option><option>Brooklyn</option><option>Manhattan</option><option>Queens</option><option>Staten Island</option></select>
-        <label for="p-zip">ZIP</label><input id="p-zip" name="zip" required inputmode="numeric" pattern="\d{5}" maxlength="5" />
-        <label for="p-hours">Hours (as you know them)</label><input id="p-hours" name="hours_text" maxlength="500" />
-        <label for="p-phone">Phone (optional)</label><input id="p-phone" name="phone" maxlength="30" />
-        <label for="p-web">Website (optional, https://)</label><input id="p-web" name="website" inputmode="url" />
-        <label for="p-notes">Notes (optional)</label><input id="p-notes" name="notes" maxlength="500" />
-        <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off" /></div>
-        <label><input type="checkbox" name="confirmed_public" required /> This is a public place or organization, not a private home.</label>
-        <button type="submit">Send for review</button>
-      </form>
-      <p id="place-status" role="status"></p>
-    </section>
-
-    <section class="card">
-      <h2>Give</h2>
-      <h3>Housing and homelessness</h3>
-      <ul id="orgs-housing"></ul>
-      <h3>Food and hunger</h3>
-      <ul id="orgs-food"></ul>
+    <section id="panel-give" role="tabpanel" aria-labelledby="tab-give" class="panel" hidden>
+      <div class="card">
+        <h2>This season, give where help is thinnest</h2>
+        <p>Places offering food, homeless services and mental health care, counted by borough from the city's own facility records (snapshot, Dec 16, 2026). Shorter bars mean fewer doors to knock on.</p>
+        <ul class="bars" id="bars"></ul>
+        <p class="muted">Fewest overall: <strong>Staten Island</strong>, with 29 food sites and 6 homeless service sites.</p>
+      </div>
+      <div class="card">
+        <h2>Give where it counts</h2>
+        <p>Large, established NYC hunger and homelessness groups. Money goes furthest: food banks buy food at wholesale prices.</p>
+        <ul class="orgs">
+          <li><a href="https://www.foodbanknyc.org" rel="noopener"><strong>Food Bank For NYC</strong> Supplies 800+ pantries, soup kitchens and schools citywide.</a></li>
+          <li><a href="https://www.cityharvest.org" rel="noopener"><strong>City Harvest</strong> Rescues surplus food and delivers it to pantries across the five boroughs.</a></li>
+          <li><a href="https://www.nycommonpantry.org" rel="noopener"><strong>New York Common Pantry</strong> Choice pantry in the Bronx and food for seniors at 125+ sites.</a></li>
+          <li><a href="https://www.coalitionforthehomeless.org" rel="noopener"><strong>Coalition for the Homeless</strong> Meals, crisis services and housing help for homeless New Yorkers.</a></li>
+          <li><a href="https://www.naminycmetro.org" rel="noopener"><strong>NAMI-NYC</strong> Free peer support and education for people with mental illness and families.</a></li>
+        </ul>
+        <p><strong>Ready to give?</strong> <a href="https://claude.ai/artifact/BNXdLrFHHAMLQi9R2crkw7" rel="noopener">Open the Holiday Helpline gift splitter</a> to see how your gift divides across NYC housing and mental health nonprofits.</p>
+        <p><strong>Giving time instead?</strong> Pantries in the boroughs with the shortest bars above often need volunteers most. Search that borough under Food and call ahead.</p>
+        <p><a href="hoodies.html">Support Holiday Helpline: Hoodies</a></p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>
-      Data: NYC Open Data (Evictions, Housing Maintenance Code Violations, DHS Daily Report),
-      National Weather Service alerts, IRS 990 records via Kindora.
-      The ZIP signal compares your ZIP with other NYC ZIPs. It is not a prediction about any household.
-    </p>
+    <p>Data: NYC Open Data: Facilities Database, Directory of Homeless Drop-In Centers, Directory of SNAP Centers, NYC Farmers Markets, DHS Daily Report and Community Food Connection reports. Borough counts and pantry visits are a snapshot saved Dec 16, 2026. Shelter numbers load live.</p>
+    <p>Hours and services change. Call before you go. This app stores nothing about you. It is a directory, not a crisis service: for an emergency call 988 or 911.</p>
   </footer>
-
-  <script type="module" src="app.js"></script>
-  <script type="module" src="form.js"></script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
