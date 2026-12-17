@@ -56,3 +56,4 @@ button[disabled]{opacity:.6}
 footer{padding-block:2rem;color:var(--muted);font-size:.95rem;border-top:6px solid var(--foot-line);margin-top:2rem}
 header:not(.hero){padding:1rem 1.5rem}
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.bars li{grid-template-columns:6.5rem 1fr 2.5rem}}
+.shop .item{background:var(--bg);border-radius:14px;padding:1rem 1.2rem;border-top:6px solid var(--gold)}.shop svg{width:100%;height:auto;max-height:280px}.shop .item p{margin:.25em 0}

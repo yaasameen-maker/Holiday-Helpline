@@ -25,6 +25,8 @@ tabs.forEach((t, i) => {
   });
 });
 
+document.getElementById('to-shop')?.addEventListener('click', (e) => { e.preventDefault(); select(document.getElementById('tab-shop')); document.getElementById('tab-shop').focus(); });
+
 // ---- Food directory ----
 let rows = [], shown = 0;
 const list = $('places'), count = $('count'), more = $('more');
