@@ -1,0 +1,31 @@
+{
+  "_note": "Verified via Kindora (IRS 990 records) on 2026-12-16. Add more orgs here; websites should be confirmed before launch.",
+  "housing": [
+    {
+      "name": "Coalition for the Homeless",
+      "ein": "13-3072967",
+      "url": "https://www.coalitionforthehomeless.org",
+      "why": "Eviction prevention, crisis services, emergency food and clothing for people who are homeless or at risk."
+    },
+    {
+      "name": "Corporation for Supportive Housing",
+      "ein": "13-3600232",
+      "url": "https://www.csh.org",
+      "why": "Builds and supports permanent supportive housing across NYC."
+    }
+  ],
+  "food": [
+    {
+      "name": "Food Bank For New York City",
+      "ein": "13-3179546",
+      "url": "https://www.foodbanknyc.org",
+      "why": "NYC's largest hunger-relief organization, with a network of soup kitchens and food pantries."
+    },
+    {
+      "name": "City Harvest",
+      "ein": "13-3170676",
+      "url": "https://www.cityharvest.org",
+      "why": "Rescues surplus food and delivers it to soup kitchens, pantries and other community partners."
+    }
+  ]
+}

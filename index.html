@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Holiday Helpline: NYC housing help and giving</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Always visible, no sign-in, nothing logged. -->
+  <aside class="crisis" aria-label="Crisis support">
+    <strong>Need to talk to someone right now?</strong>
+    Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline).
+    Emergency: <a href="tel:911">911</a>.
+    Need a shelter bed tonight: <a href="tel:311">311</a>.
+  </aside>
+
+  <header>
+    <h1>Holiday Helpline</h1>
+    <p>Find housing help in your ZIP code, see when it is dangerously cold, and give where it matters most.</p>
+  </header>
+
+  <main>
+    <section id="cold" class="card hidden" aria-live="polite"></section>
+
+    <section class="card">
+      <h2>Check a ZIP code</h2>
+      <form id="zip-form">
+        <label for="zip">NYC ZIP code</label>
+        <input id="zip" name="zip" inputmode="numeric" maxlength="5" placeholder="e.g. 11213" autocomplete="postal-code" />
+        <button type="submit">Check</button>
+      </form>
+      <p id="zip-error" class="error hidden" role="alert"></p>
+      <div id="result" class="hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Citywide right now</h2>
+      <p id="shelter">Loading shelter numbers...</p>
+    </section>
+
+    <section class="card">
+      <h2>Get help</h2>
+      <ul>
+        <li><strong>Shelter or street outreach:</strong> call <a href="tel:311">311</a>.</li>
+        <li><strong>Facing eviction:</strong> call <a href="tel:311">311</a> and ask about Right to Counsel, which can connect tenants with a free lawyer in housing court.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Give</h2>
+      <h3>Housing and homelessness</h3>
+      <ul id="orgs-housing"></ul>
+      <h3>Food and hunger</h3>
+      <ul id="orgs-food"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Data: NYC Open Data (Evictions, Housing Maintenance Code Violations, DHS Daily Report),
+      National Weather Service alerts, IRS 990 records via Kindora.
+      The ZIP signal compares your ZIP with other NYC ZIPs. It is not a prediction about any household.
+    </p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

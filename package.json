@@ -1,0 +1,12 @@
+{
+  "name": "holiday-helpline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "NYC housing-stability signal, cold-night alerts, and giving options.",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "license": "MIT"
+}

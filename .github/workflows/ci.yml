@@ -1,0 +1,26 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm test
+      - name: Check that the data file is valid JSON
+        run: node -e "JSON.parse(require('fs').readFileSync('data/orgs.json','utf8'))"
+      - name: Check that every organization link is https
+        run: |
+          node -e "
+          const d = JSON.parse(require('fs').readFileSync('data/orgs.json','utf8'));
+          const bad = [...d.housing, ...d.food].filter(o => !/^https:\/\//.test(o.url));
+          if (bad.length) { console.error('Non-https URL:', bad.map(o => o.name)); process.exit(1); }
+          "
