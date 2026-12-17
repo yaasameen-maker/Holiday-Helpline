@@ -48,6 +48,37 @@
     </section>
 
     <section class="card">
+      <h2>Food near you</h2>
+      <label for="borough-pick">Borough</label>
+      <select id="borough-pick"><option value="" selected disabled>Choose</option><option>Bronx</option><option>Brooklyn</option><option>Manhattan</option><option>Queens</option><option>Staten Island</option></select>
+      <ul id="places-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Add a food place</h2>
+      <p>Know a pantry, soup kitchen, market or SNAP center? Add it. We review every entry before it is shown. Public places only.</p>
+      <form id="place-form">
+        <label for="p-name">Name</label><input id="p-name" name="name" required maxlength="200" />
+        <label for="p-cat">Type</label>
+        <select id="p-cat" name="category" required>
+          <option value="food_pantry">Food pantry</option><option value="soup_kitchen">Soup kitchen</option>
+          <option value="farmers_market">Farmers market</option><option value="snap_center">SNAP center</option>
+        </select>
+        <label for="p-addr">Street address</label><input id="p-addr" name="address" required maxlength="300" />
+        <label for="p-b">Borough</label><select id="p-b" name="borough" required><option>Bronx</option><option>Brooklyn</option><option>Manhattan</option><option>Queens</option><option>Staten Island</option></select>
+        <label for="p-zip">ZIP</label><input id="p-zip" name="zip" required inputmode="numeric" pattern="\d{5}" maxlength="5" />
+        <label for="p-hours">Hours (as you know them)</label><input id="p-hours" name="hours_text" maxlength="500" />
+        <label for="p-phone">Phone (optional)</label><input id="p-phone" name="phone" maxlength="30" />
+        <label for="p-web">Website (optional, https://)</label><input id="p-web" name="website" inputmode="url" />
+        <label for="p-notes">Notes (optional)</label><input id="p-notes" name="notes" maxlength="500" />
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><input name="website_url" tabindex="-1" autocomplete="off" /></div>
+        <label><input type="checkbox" name="confirmed_public" required /> This is a public place or organization, not a private home.</label>
+        <button type="submit">Send for review</button>
+      </form>
+      <p id="place-status" role="status"></p>
+    </section>
+
+    <section class="card">
       <h2>Give</h2>
       <h3>Housing and homelessness</h3>
       <ul id="orgs-housing"></ul>
@@ -65,5 +96,6 @@
   </footer>
 
   <script type="module" src="app.js"></script>
+  <script type="module" src="form.js"></script>
 </body>
 </html>

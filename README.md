@@ -62,3 +62,11 @@ Any static host works (Netlify, GitHub Pages, Vercel).
 - Add rent burden by ZIP (Census ACS B25070) to the score.
 - Add a pantry and soup kitchen finder.
 - Add a map layer so a ZIP click shows nearby legal-help and giving options.
+
+## Database (Supabase)
+
+1. In the Supabase SQL Editor, run `supabase/migrations/001_food_places.sql`, then `supabase/seed_food_places.sql` (536 pantries and soup kitchens from the NYC Facilities Database).
+2. `config.js` holds the project URL and publishable key. These are safe to publish. Row Level Security is what protects the data.
+3. The "Add a food place" form writes to `food_place_submissions`, which the public cannot read. Review each entry in the Table Editor, copy approved ones into `food_places`, then delete the submission.
+
+Not yet done: farmers markets and SNAP centers in the seed (the city's farmers market data has no ZIP), structured hours for an "open now" filter, and bot protection beyond a honeypot field.
